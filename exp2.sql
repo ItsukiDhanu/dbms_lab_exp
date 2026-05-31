@@ -1,0 +1,38 @@
+CREATE DATABASE EXP2;
+USE EXP2;
+
+CREATE TABLE Employee (
+    EMPNO INT,
+    ENAME VARCHAR(50),
+    JOB VARCHAR(50),
+    MGR INT,
+    SAL DECIMAL(10,2)
+);
+
+ALTER TABLE Employee
+ADD COMMISSION DECIMAL(10,2) CHECK (COMMISSION >= 0);
+
+INSERT INTO Employee VALUES
+(101, 'Ravi', 'Clerk', 201, 20000, 1000),
+(102, 'Sita', 'Manager', 202, 50000, 5000),
+(103, 'Arun', 'Analyst', 203, 40000, 3000),
+(104, 'Meena', 'Clerk', 201, 22000, 1200),
+(105, 'John', 'Salesman', 204, 30000, 2000);
+
+SELECT * FROM Employee;
+
+UPDATE Employee
+SET JOB = 'Senior Clerk'
+WHERE EMPNO = 101;
+
+SELECT * FROM Employee;
+
+ALTER TABLE Employee
+CHANGE ENAME EMP_NAME VARCHAR(50);
+
+SELECT * FROM Employee;
+
+DELETE FROM Employee
+WHERE EMPNO = 105;
+
+SELECT * FROM Employee;
